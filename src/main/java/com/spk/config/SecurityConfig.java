@@ -44,7 +44,7 @@ public class SecurityConfig {
             CorsConfiguration config = new CorsConfiguration();
 
             config.setAllowCredentials(true);
-
+            config.setAllowedOriginPatterns(List.of("http://localhost:5173", "https://*.ngrok-free.app"));
             // Gunakan allowedOriginPatterns "*" supaya fleksibel
             config.setAllowedOriginPatterns(List.of("*"));
             config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));

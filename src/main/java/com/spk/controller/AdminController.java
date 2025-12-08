@@ -45,11 +45,21 @@ public class AdminController {
     // ----------------------------
     // 🔥 UPDATE PROFILE ADMIN
     // ----------------------------
-    @PutMapping("/{id}")
-    public Admin update(
+   @PutMapping("/{id}")
+    public Map<String, Object> update(
             @PathVariable Long id,
             @RequestBody Admin admin
     ) {
-        return service.update(id, admin.getUsername(), admin.getPassword());
+        Admin updated = service.update(id, admin.getUsername(), admin.getPassword());
+        Map<String, Object> resp = new HashMap<>();
+        if (updated == null) {
+            resp.put("success", false);
+            resp.put("message", "Admin tidak ditemukan");
+        } else {
+            resp.put("success", true);
+            resp.put("data", updated);
+        }
+        return resp;
     }
+
 }

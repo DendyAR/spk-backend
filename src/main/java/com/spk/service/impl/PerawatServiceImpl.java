@@ -38,8 +38,8 @@ public class PerawatServiceImpl implements PerawatService {
 
         p.setNama(newData.getNama());
         p.setNip(newData.getNip());
+        p.setAlamat(newData.getAlamat());
         p.setDepartment(newData.getDepartment());
-        p.setTelp(newData.getTelp());
 
         return perawatRepository.save(p);
     }
