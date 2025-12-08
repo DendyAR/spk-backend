@@ -47,7 +47,6 @@ public class SecurityConfig {
 
             // Gunakan allowedOriginPatterns "*" supaya fleksibel
             config.setAllowedOriginPatterns(List.of("*"));
-
             config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
             config.setAllowedHeaders(List.of("*"));
 
