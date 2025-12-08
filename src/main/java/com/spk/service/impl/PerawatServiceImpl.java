@@ -21,13 +21,11 @@ public class PerawatServiceImpl implements PerawatService {
         return perawatRepository.findAll();
     }
 
-    @SuppressWarnings("null")
     @Override
     public Perawat findById(Long id) {
         return perawatRepository.findById(id).orElse(null);
     }
 
-    @SuppressWarnings("null")
     @Override
     public Perawat save(Perawat perawat) {
         return perawatRepository.save(perawat);
@@ -40,13 +38,12 @@ public class PerawatServiceImpl implements PerawatService {
 
         p.setNama(newData.getNama());
         p.setNip(newData.getNip());
-        p.setAlamat(newData.getAlamat());
+        p.setDepartment(newData.getDepartment());
         p.setTelp(newData.getTelp());
 
         return perawatRepository.save(p);
     }
 
-    @SuppressWarnings("null")
     @Override
     public void delete(Long id) {
         perawatRepository.deleteById(id);

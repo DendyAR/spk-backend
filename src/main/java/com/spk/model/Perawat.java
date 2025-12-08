@@ -17,6 +17,6 @@ public class Perawat {
 
     private String nama;
     private String nip;
-    private String alamat;
+    private String department;
     private String telp;
 }
