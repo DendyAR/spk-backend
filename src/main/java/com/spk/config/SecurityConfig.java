@@ -30,16 +30,30 @@ public class SecurityConfig {
             .csrf(csrf -> csrf.disable())
 
             // ⬇⬇ FIX CORS DI SINI ⬇⬇
-            .cors(cors -> cors.configurationSource(request -> {
-                CorsConfiguration config = new CorsConfiguration();
-                config.setAllowCredentials(true);
-                config.setAllowedOrigins(List.of("http://localhost:5173"));
-                config.setAllowedOriginPatterns(List.of("*")); // ← solusi aman
-                config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
-                config.setAllowedHeaders(List.of("*"));
+            // .cors(cors -> cors.configurationSource(request -> {
+            //     CorsConfiguration config = new CorsConfiguration();
+            //     config.setAllowCredentials(true);
+            //     config.setAllowedOrigins(List.of("http://localhost:5173"));
+            //     config.setAllowedOriginPatterns(List.of("*")); // ← solusi aman
+            //     config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
+            //     config.setAllowedHeaders(List.of("*"));
 
-                return config;
-            }))
+            //     return config;
+            // }))
+            .cors(cors -> cors.configurationSource(request -> {
+            CorsConfiguration config = new CorsConfiguration();
+
+            config.setAllowCredentials(true);
+
+            // Gunakan allowedOriginPatterns "*" supaya fleksibel
+            config.setAllowedOriginPatterns(List.of("*"));
+
+            config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
+            config.setAllowedHeaders(List.of("*"));
+
+            return config;
+}))
+
 
 
             .authorizeHttpRequests(auth -> auth
