@@ -21,13 +21,11 @@ public class KriteriaServiceImpl implements KriteriaService {
         return repo.findAll();
     }
 
-    @SuppressWarnings("null")
     @Override
     public Kriteria findById(Long id) {
         return repo.findById(id).orElse(null);
     }
 
-    @SuppressWarnings("null")
     @Override
     public Kriteria save(Kriteria kriteria) {
         return repo.save(kriteria);

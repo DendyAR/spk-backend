@@ -1,8 +1,11 @@
 package com.spk.controller;
 
-import com.spk.model.ProsesPerhitungan;
-import com.spk.service.ProsesPerhitunganCrudService;
-import com.spk.service.ProsesPerhitunganService;
+import com.spk.model.HasilPerhitungan;
+import com.spk.service.NormalisasiService;
+import com.spk.service.ProsesSnapshotService;
+import com.spk.service.SawService;
+import com.spk.repository.HasilPerhitunganRepository;
+
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -12,39 +15,55 @@ import java.util.Map;
 @RequestMapping("/api/proses")
 public class ProsesPerhitunganController {
 
-    private final ProsesPerhitunganCrudService crudService;
-    private final ProsesPerhitunganService prosesService;
+    private final NormalisasiService normalisasiService;
+    private final SawService sawService;
+    private final ProsesSnapshotService snapshotService;
+    private final HasilPerhitunganRepository hasilRepo;
 
     public ProsesPerhitunganController(
-        ProsesPerhitunganCrudService crudService,
-        ProsesPerhitunganService prosesService
+            NormalisasiService normalisasiService,
+            SawService sawService,
+            ProsesSnapshotService snapshotService,
+            HasilPerhitunganRepository hasilRepo
     ) {
-        this.crudService = crudService;
-        this.prosesService = prosesService;
+        this.normalisasiService = normalisasiService;
+        this.sawService = sawService;
+        this.snapshotService = snapshotService;
+        this.hasilRepo = hasilRepo;
     }
 
-    @GetMapping
-    public List<ProsesPerhitungan> getAll() {
-        return crudService.findAll();
-    }
+    @PostMapping("/normalisasi")
+    public Map<String, Object> hitungNormalisasi() {
 
-    @GetMapping("/{id}")
-    public ProsesPerhitungan getById(@PathVariable Long id) {
-        return crudService.findById(id);
-    }
+        snapshotService.simpanSnapshotProses();
 
-    @PostMapping
-    public ProsesPerhitungan save(@RequestBody ProsesPerhitungan p) {
-        return crudService.save(p);
-    }
+        var result = normalisasiService.hitungNormalisasi();
 
-    @DeleteMapping("/{id}")
-    public void delete(@PathVariable Long id) {
-        crudService.delete(id);
+        return Map.of(
+                "normalisasi", result.normalisasi(),
+                "skipped", result.skipped()
+        );
     }
 
     @PostMapping("/hitung-saw")
     public Map<String, Object> hitungSaw() {
-        return prosesService.hitungSaw();
+
+        snapshotService.simpanSnapshotProses();
+
+        var result = normalisasiService.hitungNormalisasi();
+        List<HasilPerhitungan> hasilSaw = sawService.hitungSaw(result.normalisasi());
+
+        return Map.of(
+                "normalisasi", result.normalisasi(),
+                "hasil", hasilSaw,
+                "skipped", result.skipped()
+        );
+    }
+
+    @PostMapping("/simpan-hasil")
+    public Map<String, Object> simpanHasil(@RequestBody List<HasilPerhitungan> hasil) {
+        hasilRepo.deleteAll();
+        hasilRepo.saveAll(hasil);
+        return Map.of("status", "Hasil berhasil disimpan");
     }
 }
