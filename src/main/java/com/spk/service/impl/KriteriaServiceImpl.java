@@ -44,7 +44,7 @@ public class KriteriaServiceImpl implements KriteriaService {
         return repo.save(k);
     }
 
-    @SuppressWarnings("null")
+    
     @Override
     public void delete(Long id) {
         repo.deleteById(id);

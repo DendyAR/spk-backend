@@ -21,13 +21,13 @@ public class HasilPerhitunganServiceImpl implements HasilPerhitunganService {
         return repo.findAll();
     }
 
-    @SuppressWarnings("null")
+    
     @Override
     public HasilPerhitungan save(HasilPerhitungan h) {
         return repo.save(h);
     }
 
-    @SuppressWarnings("null")
+    
     @Override
     public void delete(Long id) {
         repo.deleteById(id);

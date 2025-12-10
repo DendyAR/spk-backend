@@ -85,8 +85,9 @@ public class NormalisasiServiceImpl implements NormalisasiService {
                 double nilai = nilaiMap.get(pid).get(k.getId());
 
                 double norm = "benefit".equalsIgnoreCase(k.getTipe())
-                        ? (max == 0 ? 0 : nilai / max)
-                        : (nilai == 0 ? 0 : min / nilai);
+                            ? (max == 0 ? 0 : nilai / max)
+                            : (nilai == 0 ? 1 : min / nilai);  // cost
+
 
                 normalisasi
                         .computeIfAbsent(pid, x -> new HashMap<>())
